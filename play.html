@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>確率ゲーム</title>
+        <link rel="stylesheet" href="huyukomi.css">
+        
+    </head>
+    
+    <body>
+       
+        <header>
+            <h1>1/n　の確率</h1>
+            <nav>
+                <ul class="menu">
+                    <li><a href="index.html">ホーム</a></li>
+                    <li><a href="howtoplay.html">遊び方</a></li>
+                </ul>
+            </nav>
+        </header>  
+        <main>
+            <label for="mode">ゲームモードを選択：</label>
+            <select id="mode">
+                <option value="">-- 選択してください --</option>
+                <option value="normal">ノーマルモード</option>
+                <option value="hard">ハードモード</option>
+            </select>
+
+            <br><br>
+
+            <label for="in">数値を入力（2以上）：</label>
+            <input type="number" id="in" min="2" placeholder="例：2">
+
+            <br><br>
+
+            <button onclick="next1()">開始</button>
+
+            <p id="result"></p>
+            <script>
+                function next1() {
+                    const selected = document.getElementById("mode").value;
+                    const resultArea = document.getElementById("result");
+                    const url = selected +".html"; // 選ばれたvalueがURL
+                    const n = Number(document.getElementById("in").value);
+
+                    // モード未選択チェック
+                    if (selected === "") {
+                        alert("ゲームモードを選択してください。");
+                        return;
+                    }
+
+                    // 入力値チェック
+                    if (isNaN(n) || n < 2) {
+                        alert("2以上の数値を入力してください。");
+                        return;
+                    }
+
+                    // 確認ダイアログ
+                    const result = confirm("モード：" + selected + "\n数値：" + n + "\n本当によろしいですか？");
+
+                    if (result) {
+                       
+                        // 🔽 URLパラメータで次のページへ送る
+                        window.location.href = selected + ".html?n=" + encodeURIComponent(n);
+    
+                    } else {
+                        alert("キャンセルしました。");
+                    }
+                }   
+            </script>
+        </main>
+    </body>
+</html>

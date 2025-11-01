@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ノーマルモード</title>
+</head>
+<body>
+
+    <h1>確率ゲーム　ノーマルモード</h1>
+    
+    <input type="number" id="sel" min="1" placeholder="1~n">
+    <button onclick="go()">決める</button>
+    <br>
+    <textarea id="msg" style="resize:none; width:50%; height:400px;" disabled></textarea>
+
+    <script>
+        // URLパラメータから「n」を取得
+        const params = new URLSearchParams(window.location.search);
+        const n = params.get("n");
+        const msg = document.getElementById("msg");
+        let i = 0;
+        let N=1;
+            for(I=1;I!=10;I++){
+               N = N * n; 
+            }
+        if (n !== null) {
+            msg.value = "前のページで入力した数値は " + n + " です。\n";
+        } else {
+            msg.value = "数値が渡されていません。";
+        }
+
+        // プレースホルダーに n を反映
+        const selInput = document.getElementById("sel");
+        selInput.placeholder = "1〜" + n;
+
+        function go() {
+            const sel = Number(document.getElementById("sel").value);
+            const min = 1;
+            const max = Number(n); // n を上限にする
+            const num = Math.floor(Math.random() * (max - min + 1)) + min;
+            
+
+            if (0 < sel && sel <= n) {
+                if (sel === num) {
+                    i+=1;
+                    msg.value += "🎯 成功しました！\n　　" + i + "連続（あなたの選択：" + sel + "、正解：" + num + "）\n";
+                    if(i == 10){
+                        msg.value += "あなたは" + N + "分の1をクリアしました";
+                    }
+
+                } else {
+                    msg.value += "❌ 失敗しました。\n　　（あなたの選択：" + sel + "、正解：" + num + "）\n";
+                    i = 0;
+                }
+            } else {
+                msg.value += "⚠️ 入力値が範囲外です（1〜" + n + "の範囲で入力してください）。\n";
+            }
+
+             msg.scrollTop = msg.scrollHeight;
+
+        }
+    </script>
+</body>
+</html>

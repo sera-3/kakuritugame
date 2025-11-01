@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ハードモード</title>
+</head>
+<body>
+
+    <h1>確率ゲーム　ハードモード</h1>
+    
+    <input type="number" id="sel" min="1" placeholder="1~n">
+    <button onclick="go()">決める</button>
+    <br>
+    <textarea id="msg" style="resize:none; width:50%; height:400px;" disabled></textarea>
+
+    <script>
+        // URLパラメータから「n」を取得
+        const params = new URLSearchParams(window.location.search);
+        const n = params.get("n");
+        const msg = document.getElementById("msg");
+        let i = 0;
+        let N=1;
+            for(I=0;I!=10;I++){//クリア確率
+               N = N * ( n + I ); 
+               
+            }
+        if (n !== null) {
+            msg.value = "前のページで入力した数値は " + n + " です。\n";
+        } else {
+            msg.value = "数値が渡されていません。";
+        }
+
+        // プレースホルダーに n を反映
+        let selInput = document.getElementById("sel");
+        selInput.placeholder = "1〜" + n;
+
+    function go() {
+        const sel = Number(document.getElementById("sel").value); // 入力値
+        const min = 1;
+        let max = Number(n) + i; // 成功回数に応じて上限が増える
+        const num = Math.floor(Math.random() * (max - min + 1)) + min;
+
+       
+
+        // 入力チェックも max に変更
+        if (0 < sel && sel <= max) {
+            if (sel === num) {
+                i += 1;
+                msg.value += `🎯 成功！\n　　${i}連続（選択:${sel} 正解:${num} 上限:${max}）\n`;
+                max = Number(n) + i;
+                if (i == 10) {
+                    msg.value += `あなたは${N}分の1をクリアしました`;
+                }
+
+            } else {
+                msg.value += `❌ 失敗\n　　（選択:${sel} 正解:${num}）\n`;
+                i = 0;
+                max = Number(n);
+            }
+        } else {
+            msg.value += `⚠️ 入力値が範囲外です（1〜${max}で入力してください）\n`;
+        }
+
+        document.getElementById("sel").value="";
+        // プレースホルダー更新（任意）
+        selInput.placeholder = `1〜${max}`;
+
+        msg.scrollTop = msg.scrollHeight;
+    }
+
+    </script>
+</body>
+</html>

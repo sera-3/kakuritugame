@@ -1,0 +1,105 @@
+/* 基本レイアウト */
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f8fafc;
+  color: #111;
+}
+
+header {
+  background: #1e293b;
+  color: #fff;
+  padding: 16px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+nav {
+  background: #334155;
+  padding: 10px;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 12px;
+}
+
+nav ul li a {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+nav ul li a:hover {
+  background: #475569;
+}
+
+main {
+  padding: 20px;
+}
+
+/* ボタン */
+button {
+  background: #2563eb;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+button:hover {
+  background: #1d4ed8;
+}
+
+/* 入力欄 */
+input[type="number"] {
+  padding: 6px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+
+textarea {
+  font-family: monospace;
+  border: 1px solid #94a3b8;
+  background: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 12px;
+  width: 90%;
+}
+
+/* リスト */
+ol {
+  padding-left: 20px;
+}
+ol li {
+  margin-bottom: 8px;
+}
+
+/* センター用（必要なページ用） */
+.page-center {
+  text-align: center;
+  padding-top: 30px;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+  }
+  textarea {
+    width: 100%;
+  }
+}
